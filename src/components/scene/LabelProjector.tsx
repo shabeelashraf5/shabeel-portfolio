@@ -8,10 +8,10 @@ import type { DeskObjectId } from "@/store/useWorldStore";
 export const LABEL_Y_OFFSET: Record<DeskObjectId, number> = {
   book: 0.36,
   macbook: 0.72,
-  imac: 1.24,
+  imac: 1.12,
   ipad: 0.52,
   iphone: 0.46,
-  cv: 0.26,
+  cv: 0.14,
 };
 
 const tempVec = new THREE.Vector3();

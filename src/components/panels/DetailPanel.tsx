@@ -773,8 +773,8 @@ export function DetailPanel() {
         <div
           className={`fixed inset-0 z-30 flex items-center justify-center px-3 sm:px-4 pt-16 pointer-events-none ${
             meta.id === "cv"
-              ? "pb-24 landscape:pb-32"
-              : "pb-24 landscape:pb-44"
+              ? "pb-6 landscape:pb-32"
+              : "pb-6 landscape:pb-44"
           }`}
         >
           <motion.section
@@ -849,8 +849,8 @@ export function DetailPanel() {
             <div
               className={`mt-5 sm:mt-2.5 overflow-y-auto pr-1 panel-scroll ${
                 meta.id === "cv"
-                  ? "max-h-[72vh] sm:max-h-[68vh]"
-                  : "max-h-[70vh] sm:max-h-[52vh]"
+                  ? "max-h-[78vh] sm:max-h-[68vh]"
+                  : "max-h-[76vh] sm:max-h-[52vh]"
               }`}
             >
               {meta.id === "book" && <JourneyPanel />}

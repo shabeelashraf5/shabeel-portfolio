@@ -61,41 +61,40 @@ export function BottomBar() {
         </div>
       </div>
 
-      {/* Portrait Mobile & Tablet App Bottom Tab Dock */}
-      <div className="flex landscape:hidden justify-center px-3 pb-3 pt-1">
-        <nav
-          aria-label="Mobile navigation"
-          className="pointer-events-auto glass-panel flex w-full max-w-md items-center justify-around rounded-2xl px-1.5 py-1.5"
-        >
-          {MOBILE_DOCK_ITEMS.map((item) => {
-            const Icon = item.icon;
-            const isActive =
-              item.id === "home"
-                ? focusedObject === null
-                : focusedObject === item.id;
+      {/* Portrait Mobile & Tablet App Bottom Tab Dock (hidden when a panel is open) */}
+      {focusedObject === null && (
+        <div className="flex landscape:hidden justify-center px-3 sm:px-6 pb-3 sm:pb-5 md:pb-6 pt-1">
+          <nav
+            aria-label="Mobile navigation"
+            className="pointer-events-auto glass-panel flex w-full max-w-md sm:max-w-xl md:max-w-2xl items-center justify-around rounded-2xl px-1.5 py-1.5 sm:px-3 sm:py-2.5 md:px-4 md:py-3"
+          >
+            {MOBILE_DOCK_ITEMS.map((item) => {
+              const Icon = item.icon;
+              const isActive = item.id === "home";
 
-            return (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() =>
-                  item.id === "home" ? resetToHome() : focusObject(item.id)
-                }
-                className={`flex flex-col items-center justify-center gap-0.5 rounded-xl px-2 py-1.5 transition-all cursor-pointer ${
-                  isActive
-                    ? "bg-[#64D2FF]/20 text-[#64D2FF] border border-[#64D2FF]/45 shadow-[0_0_12px_rgba(100,210,255,0.25)]"
-                    : "text-white/70 hover:text-white border border-transparent"
-                }`}
-              >
-                <Icon className="h-4 w-4" />
-                <span className="text-[9px] font-medium tracking-tight">
-                  {item.label}
-                </span>
-              </button>
-            );
-          })}
-        </nav>
-      </div>
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() =>
+                    item.id === "home" ? resetToHome() : focusObject(item.id)
+                  }
+                  className={`flex flex-col items-center justify-center gap-0.5 sm:gap-1 rounded-xl px-2 py-1.5 sm:px-3.5 sm:py-2 md:px-4 md:py-2.5 transition-all cursor-pointer ${
+                    isActive
+                      ? "bg-[#64D2FF]/20 text-[#64D2FF] border border-[#64D2FF]/45 shadow-[0_0_12px_rgba(100,210,255,0.25)]"
+                      : "text-white/70 hover:text-white border border-transparent"
+                  }`}
+                >
+                  <Icon className="h-4 w-4 sm:h-5 sm:w-5 md:h-6 md:w-6" />
+                  <span className="text-[9px] sm:text-[11px] md:text-xs font-medium tracking-tight">
+                    {item.label}
+                  </span>
+                </button>
+              );
+            })}
+          </nav>
+        </div>
+      )}
     </footer>
   );
 }

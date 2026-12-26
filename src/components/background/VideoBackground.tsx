@@ -79,7 +79,7 @@ export function VideoBackground() {
             playsInline
             preload="auto"
             onError={() => setMobileFailed(true)}
-            className="h-full w-full object-cover scale-[1.08] origin-[15%_15%]"
+            className="h-full w-full object-cover scale-100 origin-center"
           />
         )}
       </div>
