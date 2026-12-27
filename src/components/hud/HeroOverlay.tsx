@@ -6,6 +6,7 @@ import { useWorldStore } from "@/store/useWorldStore";
 
 export function HeroOverlay() {
   const focusedObject = useWorldStore((s) => s.focusedObject);
+  const focusObject = useWorldStore((s) => s.focusObject);
 
   return (
     <AnimatePresence>
@@ -46,10 +47,22 @@ export function HeroOverlay() {
                 Building practical software solutions.
               </p>
 
-              <div className="mt-5 sm:mt-6 md:mt-7 landscape:mt-5 inline-flex items-center gap-2.5 rounded-full border border-[#F5B94A]/70 bg-[#1a1408]/75 px-5 py-2.5 sm:px-6 sm:py-3 md:px-7 md:py-3.5 landscape:px-5 landscape:py-2.5 text-xs sm:text-base md:text-lg landscape:text-sm font-medium text-[#FCE3A6] backdrop-blur-md gold-cta-glow">
-                <Compass className="h-4 w-4 sm:h-5 sm:w-5 md:h-6 md:w-6 landscape:h-4 landscape:w-4 text-[#F5B94A]" />
+              {/* Interactive on Portrait (Mobile/Tablet) -> starts My Journey */}
+              <button
+                type="button"
+                onClick={() => focusObject("book")}
+                className="mt-5 sm:mt-6 md:mt-7 inline-flex landscape:hidden items-center gap-2.5 rounded-full border border-[#F5B94A]/70 bg-[#1a1408]/75 px-5 py-2.5 sm:px-6 sm:py-3 md:px-7 md:py-3.5 text-xs sm:text-base md:text-lg font-medium text-[#FCE3A6] backdrop-blur-md gold-cta-glow active:scale-95 transition-transform cursor-pointer"
+              >
+                <Compass className="h-4 w-4 sm:h-5 sm:w-5 md:h-6 md:w-6 text-[#F5B94A]" />
                 <span>Explore My Workspace</span>
-                <ArrowRight className="h-4 w-4 sm:h-5 sm:w-5 md:h-6 md:w-6 landscape:h-4 landscape:w-4 text-[#F5B94A]" />
+                <ArrowRight className="h-4 w-4 sm:h-5 sm:w-5 md:h-6 md:w-6 text-[#F5B94A]" />
+              </button>
+
+              {/* Static visual callout on Landscape (Desktop) */}
+              <div className="mt-5 hidden landscape:inline-flex items-center gap-2.5 rounded-full border border-[#F5B94A]/70 bg-[#1a1408]/75 px-5 py-2.5 text-sm font-medium text-[#FCE3A6] backdrop-blur-md gold-cta-glow">
+                <Compass className="h-4 w-4 text-[#F5B94A]" />
+                <span>Explore My Workspace</span>
+                <ArrowRight className="h-4 w-4 text-[#F5B94A]" />
               </div>
             </div>
           </div>

@@ -14,7 +14,7 @@ export function WorkspaceShell() {
   useHotkeys();
 
   return (
-    <main className="relative h-screen w-screen overflow-hidden bg-[#040811]">
+    <main className="relative h-[100dvh] w-screen overflow-hidden bg-[#040811]">
       {/* Layer 1: Full-Bleed Looping Video Background */}
       <VideoBackground />
 

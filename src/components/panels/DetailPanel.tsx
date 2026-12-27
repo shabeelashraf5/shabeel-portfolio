@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowLeft,
@@ -9,6 +9,8 @@ import {
   Briefcase,
   Check,
   CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
   Code2,
   Copy,
   Cpu,
@@ -757,24 +759,77 @@ function CvPanel() {
   );
 }
 
+const MOBILE_TOUR_ORDER: DeskObjectId[] = [
+  "book",
+  "macbook",
+  "imac",
+  "ipad",
+  "cv",
+  "iphone",
+];
+
+const SHORT_LABELS: Record<DeskObjectId, string> = {
+  book: "Journey",
+  macbook: "About",
+  imac: "Projects",
+  ipad: "Skills",
+  cv: "CV",
+  iphone: "Contact",
+};
+
 export function DetailPanel() {
   const focusedObject = useWorldStore((s) => s.focusedObject);
+  const focusObject = useWorldStore((s) => s.focusObject);
   const resetToHome = useWorldStore((s) => s.resetToHome);
   const selectedProjectId = useWorldStore((s) => s.selectedProjectId);
   const setSelectedProjectId = useWorldStore((s) => s.setSelectedProjectId);
+
+  const touchStartRef = useRef<{ x: number; y: number } | null>(null);
 
   const meta = DESK_OBJECTS.find((o) => o.id === focusedObject);
   const selectedProject = PROJECTS_DATA.find((p) => p.id === selectedProjectId);
   const HeaderIcon = meta ? PANEL_ICONS[meta.id] : User;
 
+  const currentIdx = focusedObject
+    ? MOBILE_TOUR_ORDER.indexOf(focusedObject)
+    : -1;
+  const prevId = currentIdx > 0 ? MOBILE_TOUR_ORDER[currentIdx - 1] : null;
+  const nextId =
+    currentIdx >= 0 && currentIdx < MOBILE_TOUR_ORDER.length - 1
+      ? MOBILE_TOUR_ORDER[currentIdx + 1]
+      : null;
+
+  const handleTouchStart = (e: React.TouchEvent) => {
+    const t = e.touches[0];
+    if (t) touchStartRef.current = { x: t.clientX, y: t.clientY };
+  };
+
+  const handleTouchEnd = (e: React.TouchEvent) => {
+    const start = touchStartRef.current;
+    const t = e.changedTouches[0];
+    touchStartRef.current = null;
+    if (!start || !t) return;
+
+    const dx = t.clientX - start.x;
+    const dy = t.clientY - start.y;
+    // Trigger horizontal swipe only when clearly horizontal (so vertical scroll stays smooth)
+    if (Math.abs(dx) > 55 && Math.abs(dy) < 45) {
+      if (dx < 0 && nextId) {
+        focusObject(nextId);
+      } else if (dx > 0 && prevId) {
+        focusObject(prevId);
+      }
+    }
+  };
+
   return (
     <AnimatePresence>
       {meta && (
         <div
-          className={`fixed inset-0 z-30 flex items-center justify-center px-3 sm:px-4 pt-16 pointer-events-none ${
+          className={`fixed inset-0 z-30 flex items-center justify-center px-5 sm:px-6 pt-24 landscape:pt-14 pointer-events-none ${
             meta.id === "cv"
-              ? "pb-6 landscape:pb-32"
-              : "pb-6 landscape:pb-44"
+              ? "pb-8 landscape:pb-32"
+              : "pb-8 landscape:pb-44"
           }`}
         >
           <motion.section
@@ -784,6 +839,8 @@ export function DetailPanel() {
             exit={{ opacity: 0, scale: 0.94, y: 16 }}
             transition={{ duration: 0.35, ease: "easeOut" }}
             aria-label={meta.title}
+            onTouchStart={handleTouchStart}
+            onTouchEnd={handleTouchEnd}
             style={{
               backgroundImage:
                 "repeating-linear-gradient(0deg, rgba(100,210,255,0.035) 0px, rgba(100,210,255,0.035) 1px, transparent 1px, transparent 4px)",
@@ -845,12 +902,54 @@ export function DetailPanel() {
               </button>
             </div>
 
+            {/* Mobile/Portrait Left & Right Border Arrows (zero vertical space used) */}
+            {prevId && (
+              <button
+                type="button"
+                onClick={() => focusObject(prevId)}
+                aria-label={`Previous: ${SHORT_LABELS[prevId]}`}
+                className="flex landscape:hidden absolute -left-3.5 top-1/2 -translate-y-1/2 z-20 h-8 w-8 items-center justify-center rounded-full border border-[#64D2FF]/70 bg-[#08203a]/95 text-[#9ce5ff] shadow-[0_0_16px_rgba(100,210,255,0.35)] active:scale-90 transition-transform cursor-pointer"
+              >
+                <motion.span
+                  animate={{ x: [0, -2.5, 0] }}
+                  transition={{
+                    duration: 1.4,
+                    repeat: Infinity,
+                    ease: "easeInOut",
+                  }}
+                  className="flex items-center justify-center"
+                >
+                  <ChevronLeft className="h-4 w-4" />
+                </motion.span>
+              </button>
+            )}
+            {nextId && (
+              <button
+                type="button"
+                onClick={() => focusObject(nextId)}
+                aria-label={`Next: ${SHORT_LABELS[nextId]}`}
+                className="flex landscape:hidden absolute -right-3.5 top-1/2 -translate-y-1/2 z-20 h-8 w-8 items-center justify-center rounded-full border border-[#64D2FF]/70 bg-[#08203a]/95 text-[#9ce5ff] shadow-[0_0_16px_rgba(100,210,255,0.35)] active:scale-90 transition-transform cursor-pointer"
+              >
+                <motion.span
+                  animate={{ x: [0, 2.5, 0] }}
+                  transition={{
+                    duration: 1.4,
+                    repeat: Infinity,
+                    ease: "easeInOut",
+                  }}
+                  className="flex items-center justify-center"
+                >
+                  <ChevronRight className="h-4 w-4" />
+                </motion.span>
+              </button>
+            )}
+
             {/* Scrollable Content */}
             <div
               className={`mt-5 sm:mt-2.5 overflow-y-auto pr-1 panel-scroll ${
                 meta.id === "cv"
-                  ? "max-h-[78vh] sm:max-h-[68vh]"
-                  : "max-h-[76vh] sm:max-h-[52vh]"
+                  ? "max-h-[66dvh] landscape:max-h-[68vh]"
+                  : "max-h-[64dvh] landscape:max-h-[52vh]"
               }`}
             >
               {meta.id === "book" && <JourneyPanel />}
